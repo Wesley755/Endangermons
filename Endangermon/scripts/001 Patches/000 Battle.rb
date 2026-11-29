@@ -57,6 +57,8 @@ module Battle
     def preferred_bait
       if  @safari_pokemon.db_symbol == :giant_panda
         return :apple
+      elsif @safari_pokemon.db_symbol == :h_turtle
+        return :mangrove_fruit
       else
         return :poke_ball
       end
@@ -65,9 +67,17 @@ module Battle
     # gives the "status" of the animal (text from the Observe action)
     def check_status
       if $status == 'bait used'
-        return 'The panda is tired, but no longer hungry.'
+        if @safari_pokemon.db_symbol == :giant_panda
+          return 'The panda is tired, but no longer hungry.'
+        else
+          return "The turtle is slowly eating. Now's your chance!"
+        end
       else
-        return 'The panda is tired and hungry.'
+        if @safari_pokemon.db_symbol == :h_turtle
+          return 'Even injured, the turtle is too agitated to be placed in a crate.'
+        else
+          return 'The panda is tired and hungry.'
+        end
       end
     end
 
@@ -81,12 +91,22 @@ module Battle
       if @safari_pokemon.db_symbol == :giant_panda
         if $status == 'bait used'
           message_window.wait_input = true
-	  message_window.blocking = true
+	        message_window.blocking = true
           display_message('She seems to have calmed down significantly.')
         else
           message_window.wait_input = true
-	  message_window.blocking = true
+	        message_window.blocking = true
           display_message_and_wait('She is weak, but agitated. Maybe if she had something to eat, she would calm down...')
+        end
+      elsif @safari_pokemon.db_symbol == :h_turtle
+        if $status == 'bait used'
+          message_window.blocking = true
+          message_window.wait_input = true
+          display_message_and_wait("The turtle is slowly eating. Now's your chance!")
+        else
+          message_window.blocking = true
+          message_window.wait_input = true
+          display_message_and_wait('Even injured, the turtle is too agitated to be placed in a crate.')
         end
       end
       @next_update = :player_action_choice

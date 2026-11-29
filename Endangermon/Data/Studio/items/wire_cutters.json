@@ -1,8 +1,7 @@
 {
-  "klass": "Item",
   "id": 129,
   "dbSymbol": "wire_cutters",
-  "icon": "001",
+  "icon": "game - Copy",
   "price": 0,
   "socket": 1,
   "position": 0,
@@ -11,6 +10,7 @@
   "isLimited": false,
   "isHoldable": false,
   "isAllowingMega": false,
+  "flingPower": 30,
   "isBerry": false,
-  "flingPower": 30
+  "klass": "Item"
 }
