@@ -309,11 +309,52 @@ data: !ruby/object:Table
     0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
     0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 events:
-  38: !ruby/object:RPG::Event
+  5: !ruby/object:RPG::Event
     pages:
     - !ruby/object:RPG::Event::Page
       move_type: 0
       list:
+      - !ruby/object:RPG::EventCommand
+        parameters:
+        - Beach, for testing purposes
+        indent: 0
+        code: 101
+      - !ruby/object:RPG::EventCommand
+        parameters:
+        - -1
+        - !ruby/object:RPG::MoveRoute
+          repeat: false
+          skippable: false
+          list:
+          - &1 !ruby/object:RPG::MoveCommand
+            code: 42
+            parameters:
+            - 0
+          - !ruby/object:RPG::MoveCommand
+            code: 0
+            parameters: []
+        indent: 0
+        code: 209
+      - !ruby/object:RPG::EventCommand
+        parameters:
+        - *1
+        indent: 0
+        code: 509
+      - !ruby/object:RPG::EventCommand
+        parameters:
+        - 0
+        - 6
+        - 17
+        - 21
+        - 2
+        - 0
+        indent: 0
+        code: 201
+      - !ruby/object:RPG::EventCommand
+        parameters:
+        - set_self_switch(true, "A", 27, 6)
+        indent: 0
+        code: 355
       - !ruby/object:RPG::EventCommand
         parameters: []
         indent: 0
@@ -321,8 +362,8 @@ events:
       condition: !ruby/object:RPG::Event::Page::Condition
         switch2_valid: false
         self_switch_ch: A
-        switch1_id: 108
-        switch1_valid: true
+        switch1_id: 1
+        switch1_valid: false
         variable_value: 0
         self_switch_valid: false
         variable_id: 1
@@ -337,12 +378,12 @@ events:
           code: 0
           parameters: []
       trigger: 0
-      step_anime: false
+      step_anime: true
       move_frequency: 3
       graphic: !ruby/object:RPG::Event::Page::Graphic
-        opacity: 150
-        character_name: "$arrow_keys"
-        pattern: 3
+        opacity: 255
+        character_name: '0025'
+        pattern: 0
         tile_id: 0
         direction: 2
         blend_type: 0
@@ -350,11 +391,11 @@ events:
       always_on_top: false
       walk_anime: true
       move_speed: 3
-      through: true
-    name: C
-    y: 45
-    x: 34
-    id: 38
+      through: false
+    name: EV005
+    y: 62
+    x: 26
+    id: 5
   16: !ruby/object:RPG::Event
     pages:
     - !ruby/object:RPG::Event::Page
@@ -504,26 +545,11 @@ events:
     y: 44
     x: 33
     id: 16
-  5: !ruby/object:RPG::Event
+  38: !ruby/object:RPG::Event
     pages:
     - !ruby/object:RPG::Event::Page
       move_type: 0
       list:
-      - !ruby/object:RPG::EventCommand
-        parameters:
-        - Beach, for testing purposes
-        indent: 0
-        code: 101
-      - !ruby/object:RPG::EventCommand
-        parameters:
-        - 0
-        - 6
-        - 3
-        - 34
-        - 6
-        - 0
-        indent: 0
-        code: 201
       - !ruby/object:RPG::EventCommand
         parameters: []
         indent: 0
@@ -531,8 +557,8 @@ events:
       condition: !ruby/object:RPG::Event::Page::Condition
         switch2_valid: false
         self_switch_ch: A
-        switch1_id: 1
-        switch1_valid: false
+        switch1_id: 108
+        switch1_valid: true
         variable_value: 0
         self_switch_valid: false
         variable_id: 1
@@ -547,12 +573,12 @@ events:
           code: 0
           parameters: []
       trigger: 0
-      step_anime: true
+      step_anime: false
       move_frequency: 3
       graphic: !ruby/object:RPG::Event::Page::Graphic
-        opacity: 255
-        character_name: '0025'
-        pattern: 0
+        opacity: 150
+        character_name: "$arrow_keys"
+        pattern: 3
         tile_id: 0
         direction: 2
         blend_type: 0
@@ -560,11 +586,11 @@ events:
       always_on_top: false
       walk_anime: true
       move_speed: 3
-      through: false
-    name: EV005
-    y: 62
-    x: 26
-    id: 5
+      through: true
+    name: C
+    y: 45
+    x: 34
+    id: 38
   33: !ruby/object:RPG::Event
     pages:
     - !ruby/object:RPG::Event::Page
@@ -624,6 +650,46 @@ events:
         switch2_valid: false
         self_switch_ch: A
         switch1_id: 109
+        switch1_valid: false
+        variable_value: 0
+        self_switch_valid: false
+        variable_id: 1
+        variable_valid: false
+        switch2_id: 1
+      direction_fix: false
+      move_route: !ruby/object:RPG::MoveRoute
+        repeat: true
+        skippable: false
+        list:
+        - !ruby/object:RPG::MoveCommand
+          code: 0
+          parameters: []
+      trigger: 0
+      step_anime: true
+      move_frequency: 3
+      graphic: !ruby/object:RPG::Event::Page::Graphic
+        opacity: 255
+        character_name: ''
+        pattern: 0
+        tile_id: 0
+        direction: 2
+        blend_type: 0
+        character_hue: 0
+      always_on_top: true
+      walk_anime: false
+      move_speed: 3
+      through: true
+    - !ruby/object:RPG::Event::Page
+      move_type: 0
+      list:
+      - !ruby/object:RPG::EventCommand
+        parameters: []
+        indent: 0
+        code: 0
+      condition: !ruby/object:RPG::Event::Page::Condition
+        switch2_valid: false
+        self_switch_ch: A
+        switch1_id: 109
         switch1_valid: true
         variable_value: 0
         self_switch_valid: false
@@ -663,10 +729,10 @@ events:
       condition: !ruby/object:RPG::Event::Page::Condition
         switch2_valid: false
         self_switch_ch: A
-        switch1_id: 1
+        switch1_id: 109
         switch1_valid: false
         variable_value: 0
-        self_switch_valid: false
+        self_switch_valid: true
         variable_id: 1
         variable_valid: false
         switch2_id: 1
@@ -679,7 +745,7 @@ events:
           code: 0
           parameters: []
       trigger: 0
-      step_anime: false
+      step_anime: true
       move_frequency: 3
       graphic: !ruby/object:RPG::Event::Page::Graphic
         opacity: 255
@@ -689,10 +755,10 @@ events:
         direction: 2
         blend_type: 0
         character_hue: 0
-      always_on_top: false
-      walk_anime: true
+      always_on_top: true
+      walk_anime: false
       move_speed: 3
-      through: false
+      through: true
     name: !binary |-
       wqdTcGVlY2ggQmFsbG9vbg==
     y: 61
@@ -764,21 +830,21 @@ events:
           repeat: false
           skippable: false
           list:
-          - &1 !ruby/object:RPG::MoveCommand
+          - &2 !ruby/object:RPG::MoveCommand
             code: 37
             parameters: []
-          - &2 !ruby/object:RPG::MoveCommand
+          - &3 !ruby/object:RPG::MoveCommand
             code: 29
             parameters:
             - 2
-          - &3 !ruby/object:RPG::MoveCommand
+          - &4 !ruby/object:RPG::MoveCommand
             code: 4
             parameters: []
-          - &4 !ruby/object:RPG::MoveCommand
+          - &5 !ruby/object:RPG::MoveCommand
             code: 29
             parameters:
             - 3
-          - &5 !ruby/object:RPG::MoveCommand
+          - &6 !ruby/object:RPG::MoveCommand
             code: 38
             parameters: []
           - !ruby/object:RPG::MoveCommand
@@ -786,11 +852,6 @@ events:
             parameters: []
         indent: 0
         code: 209
-      - !ruby/object:RPG::EventCommand
-        parameters:
-        - *1
-        indent: 0
-        code: 509
       - !ruby/object:RPG::EventCommand
         parameters:
         - *2
@@ -809,6 +870,11 @@ events:
       - !ruby/object:RPG::EventCommand
         parameters:
         - *5
+        indent: 0
+        code: 509
+      - !ruby/object:RPG::EventCommand
+        parameters:
+        - *6
         indent: 0
         code: 509
       - !ruby/object:RPG::EventCommand
@@ -1023,22 +1089,22 @@ events:
           repeat: false
           skippable: false
           list:
-          - &6 !ruby/object:RPG::MoveCommand
+          - &7 !ruby/object:RPG::MoveCommand
             code: 42
             parameters:
             - 255
-          - &7 !ruby/object:RPG::MoveCommand
+          - &8 !ruby/object:RPG::MoveCommand
             code: 29
             parameters:
             - 2
-          - &8 !ruby/object:RPG::MoveCommand
+          - &9 !ruby/object:RPG::MoveCommand
             code: 1
             parameters: []
-          - &9 !ruby/object:RPG::MoveCommand
+          - &10 !ruby/object:RPG::MoveCommand
             code: 29
             parameters:
             - 3
-          - &10 !ruby/object:RPG::MoveCommand
+          - &11 !ruby/object:RPG::MoveCommand
             code: 38
             parameters: []
           - !ruby/object:RPG::MoveCommand
@@ -1046,11 +1112,6 @@ events:
             parameters: []
         indent: 0
         code: 209
-      - !ruby/object:RPG::EventCommand
-        parameters:
-        - *6
-        indent: 0
-        code: 509
       - !ruby/object:RPG::EventCommand
         parameters:
         - *7
@@ -1069,6 +1130,11 @@ events:
       - !ruby/object:RPG::EventCommand
         parameters:
         - *10
+        indent: 0
+        code: 509
+      - !ruby/object:RPG::EventCommand
+        parameters:
+        - *11
         indent: 0
         code: 509
       - !ruby/object:RPG::EventCommand
@@ -1212,52 +1278,6 @@ events:
     y: 44
     x: 34
     id: 7
-  35: !ruby/object:RPG::Event
-    pages:
-    - !ruby/object:RPG::Event::Page
-      move_type: 0
-      list:
-      - !ruby/object:RPG::EventCommand
-        parameters: []
-        indent: 0
-        code: 0
-      condition: !ruby/object:RPG::Event::Page::Condition
-        switch2_valid: false
-        self_switch_ch: A
-        switch1_id: 108
-        switch1_valid: true
-        variable_value: 0
-        self_switch_valid: false
-        variable_id: 1
-        variable_valid: false
-        switch2_id: 1
-      direction_fix: false
-      move_route: !ruby/object:RPG::MoveRoute
-        repeat: true
-        skippable: false
-        list:
-        - !ruby/object:RPG::MoveCommand
-          code: 0
-          parameters: []
-      trigger: 4
-      step_anime: false
-      move_frequency: 3
-      graphic: !ruby/object:RPG::Event::Page::Graphic
-        opacity: 150
-        character_name: "$arrow_keys"
-        pattern: 0
-        tile_id: 0
-        direction: 4
-        blend_type: 0
-        character_hue: 0
-      always_on_top: false
-      walk_anime: true
-      move_speed: 1
-      through: false
-    name: Down
-    y: 69
-    x: 24
-    id: 35
   2: !ruby/object:RPG::Event
     pages:
     - !ruby/object:RPG::Event::Page
@@ -1324,21 +1344,21 @@ events:
           repeat: false
           skippable: false
           list:
-          - &11 !ruby/object:RPG::MoveCommand
+          - &12 !ruby/object:RPG::MoveCommand
             code: 37
             parameters: []
-          - &12 !ruby/object:RPG::MoveCommand
+          - &13 !ruby/object:RPG::MoveCommand
             code: 29
             parameters:
             - 2
-          - &13 !ruby/object:RPG::MoveCommand
+          - &14 !ruby/object:RPG::MoveCommand
             code: 4
             parameters: []
-          - &14 !ruby/object:RPG::MoveCommand
+          - &15 !ruby/object:RPG::MoveCommand
             code: 29
             parameters:
             - 3
-          - &15 !ruby/object:RPG::MoveCommand
+          - &16 !ruby/object:RPG::MoveCommand
             code: 38
             parameters: []
           - !ruby/object:RPG::MoveCommand
@@ -1346,11 +1366,6 @@ events:
             parameters: []
         indent: 0
         code: 209
-      - !ruby/object:RPG::EventCommand
-        parameters:
-        - *11
-        indent: 0
-        code: 509
       - !ruby/object:RPG::EventCommand
         parameters:
         - *12
@@ -1369,6 +1384,11 @@ events:
       - !ruby/object:RPG::EventCommand
         parameters:
         - *15
+        indent: 0
+        code: 509
+      - !ruby/object:RPG::EventCommand
+        parameters:
+        - *16
         indent: 0
         code: 509
       - !ruby/object:RPG::EventCommand
@@ -1535,6 +1555,52 @@ events:
     y: 31
     x: 32
     id: 2
+  35: !ruby/object:RPG::Event
+    pages:
+    - !ruby/object:RPG::Event::Page
+      move_type: 0
+      list:
+      - !ruby/object:RPG::EventCommand
+        parameters: []
+        indent: 0
+        code: 0
+      condition: !ruby/object:RPG::Event::Page::Condition
+        switch2_valid: false
+        self_switch_ch: A
+        switch1_id: 108
+        switch1_valid: true
+        variable_value: 0
+        self_switch_valid: false
+        variable_id: 1
+        variable_valid: false
+        switch2_id: 1
+      direction_fix: false
+      move_route: !ruby/object:RPG::MoveRoute
+        repeat: true
+        skippable: false
+        list:
+        - !ruby/object:RPG::MoveCommand
+          code: 0
+          parameters: []
+      trigger: 4
+      step_anime: false
+      move_frequency: 3
+      graphic: !ruby/object:RPG::Event::Page::Graphic
+        opacity: 150
+        character_name: "$arrow_keys"
+        pattern: 0
+        tile_id: 0
+        direction: 4
+        blend_type: 0
+        character_hue: 0
+      always_on_top: false
+      walk_anime: true
+      move_speed: 1
+      through: false
+    name: Down
+    y: 69
+    x: 24
+    id: 35
   8: !ruby/object:RPG::Event
     pages:
     - !ruby/object:RPG::Event::Page
@@ -1582,57 +1648,16 @@ events:
     y: 61
     x: 26
     id: 8
-  36: !ruby/object:RPG::Event
-    pages:
-    - !ruby/object:RPG::Event::Page
-      move_type: 0
-      list:
-      - !ruby/object:RPG::EventCommand
-        parameters: []
-        indent: 0
-        code: 0
-      condition: !ruby/object:RPG::Event::Page::Condition
-        switch2_valid: false
-        self_switch_ch: A
-        switch1_id: 108
-        switch1_valid: true
-        variable_value: 0
-        self_switch_valid: false
-        variable_id: 1
-        variable_valid: false
-        switch2_id: 1
-      direction_fix: false
-      move_route: !ruby/object:RPG::MoveRoute
-        repeat: true
-        skippable: false
-        list:
-        - !ruby/object:RPG::MoveCommand
-          code: 0
-          parameters: []
-      trigger: 4
-      step_anime: false
-      move_frequency: 3
-      graphic: !ruby/object:RPG::Event::Page::Graphic
-        opacity: 150
-        character_name: "$arrow_keys"
-        pattern: 1
-        tile_id: 0
-        direction: 4
-        blend_type: 0
-        character_hue: 0
-      always_on_top: false
-      walk_anime: true
-      move_speed: 1
-      through: false
-    name: Right
-    y: 69
-    x: 25
-    id: 36
   3: !ruby/object:RPG::Event
     pages:
     - !ruby/object:RPG::Event::Page
       move_type: 0
       list:
+      - !ruby/object:RPG::EventCommand
+        parameters:
+        - "$game_self_switches[[19, 6, 'A']] = true if $game_switches[109]"
+        indent: 0
+        code: 355
       - !ruby/object:RPG::EventCommand
         parameters:
         - 2
@@ -1840,10 +1865,10 @@ events:
     y: 62
     x: 24
     id: 3
-  31: !ruby/object:RPG::Event
+  36: !ruby/object:RPG::Event
     pages:
     - !ruby/object:RPG::Event::Page
-      move_type: 3
+      move_type: 0
       list:
       - !ruby/object:RPG::EventCommand
         parameters: []
@@ -1852,8 +1877,8 @@ events:
       condition: !ruby/object:RPG::Event::Page::Condition
         switch2_valid: false
         self_switch_ch: A
-        switch1_id: 1
-        switch1_valid: false
+        switch1_id: 108
+        switch1_valid: true
         variable_value: 0
         self_switch_valid: false
         variable_id: 1
@@ -1865,36 +1890,27 @@ events:
         skippable: false
         list:
         - !ruby/object:RPG::MoveCommand
-          code: 45
-          parameters:
-          - 'animate_from_charset([0,1,2,3], 60, repeat: true)'
-        - !ruby/object:RPG::MoveCommand
-          code: 15
-          parameters:
-          - 960
-        - !ruby/object:RPG::MoveCommand
           code: 0
           parameters: []
-      trigger: 0
+      trigger: 4
       step_anime: false
-      move_frequency: 6
+      move_frequency: 3
       graphic: !ruby/object:RPG::Event::Page::Graphic
-        opacity: 255
-        character_name: fx_boat-sea-line
-        pattern: 0
+        opacity: 150
+        character_name: "$arrow_keys"
+        pattern: 1
         tile_id: 0
-        direction: 2
+        direction: 4
         blend_type: 0
         character_hue: 0
       always_on_top: false
       walk_anime: true
-      move_speed: 6
-      through: true
-    name: !binary |-
-      wqcgYm9hdCBzZWEtbGluZQ==
-    y: 62
-    x: 20
-    id: 31
+      move_speed: 1
+      through: false
+    name: Right
+    y: 69
+    x: 25
+    id: 36
   9: !ruby/object:RPG::Event
     pages:
     - !ruby/object:RPG::Event::Page
@@ -1982,10 +1998,10 @@ events:
     y: 43
     x: 33
     id: 9
-  37: !ruby/object:RPG::Event
+  31: !ruby/object:RPG::Event
     pages:
     - !ruby/object:RPG::Event::Page
-      move_type: 0
+      move_type: 3
       list:
       - !ruby/object:RPG::EventCommand
         parameters: []
@@ -1994,8 +2010,8 @@ events:
       condition: !ruby/object:RPG::Event::Page::Condition
         switch2_valid: false
         self_switch_ch: A
-        switch1_id: 108
-        switch1_valid: true
+        switch1_id: 1
+        switch1_valid: false
         variable_value: 0
         self_switch_valid: false
         variable_id: 1
@@ -2007,27 +2023,36 @@ events:
         skippable: false
         list:
         - !ruby/object:RPG::MoveCommand
+          code: 45
+          parameters:
+          - 'animate_from_charset([0,1,2,3], 60, repeat: true)'
+        - !ruby/object:RPG::MoveCommand
+          code: 15
+          parameters:
+          - 960
+        - !ruby/object:RPG::MoveCommand
           code: 0
           parameters: []
-      trigger: 4
+      trigger: 0
       step_anime: false
-      move_frequency: 3
+      move_frequency: 6
       graphic: !ruby/object:RPG::Event::Page::Graphic
-        opacity: 150
-        character_name: "$arrow_keys"
-        pattern: 1
+        opacity: 255
+        character_name: fx_boat-sea-line
+        pattern: 0
         tile_id: 0
         direction: 2
         blend_type: 0
         character_hue: 0
       always_on_top: false
       walk_anime: true
-      move_speed: 1
-      through: false
-    name: Left
-    y: 69
-    x: 23
-    id: 37
+      move_speed: 6
+      through: true
+    name: !binary |-
+      wqcgYm9hdCBzZWEtbGluZQ==
+    y: 62
+    x: 20
+    id: 31
   4: !ruby/object:RPG::Event
     pages:
     - !ruby/object:RPG::Event::Page
@@ -2056,27 +2081,6 @@ events:
           repeat: false
           skippable: false
           list:
-          - &16 !ruby/object:RPG::MoveCommand
-            code: 42
-            parameters:
-            - 0
-          - !ruby/object:RPG::MoveCommand
-            code: 0
-            parameters: []
-        indent: 0
-        code: 209
-      - !ruby/object:RPG::EventCommand
-        parameters:
-        - *16
-        indent: 0
-        code: 509
-      - !ruby/object:RPG::EventCommand
-        parameters:
-        - -1
-        - !ruby/object:RPG::MoveRoute
-          repeat: false
-          skippable: false
-          list:
           - &17 !ruby/object:RPG::MoveCommand
             code: 42
             parameters:
@@ -2089,6 +2093,27 @@ events:
       - !ruby/object:RPG::EventCommand
         parameters:
         - *17
+        indent: 0
+        code: 509
+      - !ruby/object:RPG::EventCommand
+        parameters:
+        - -1
+        - !ruby/object:RPG::MoveRoute
+          repeat: false
+          skippable: false
+          list:
+          - &18 !ruby/object:RPG::MoveCommand
+            code: 42
+            parameters:
+            - 0
+          - !ruby/object:RPG::MoveCommand
+            code: 0
+            parameters: []
+        indent: 0
+        code: 209
+      - !ruby/object:RPG::EventCommand
+        parameters:
+        - *18
         indent: 0
         code: 509
       - !ruby/object:RPG::EventCommand
@@ -2135,20 +2160,17 @@ events:
           repeat: false
           skippable: false
           list:
-          - &18 !ruby/object:RPG::MoveCommand
+          - &19 !ruby/object:RPG::MoveCommand
             code: 29
             parameters:
             - 2
-          - &19 !ruby/object:RPG::MoveCommand
+          - &20 !ruby/object:RPG::MoveCommand
             code: 37
             parameters: []
-          - &20 !ruby/object:RPG::MoveCommand
+          - &21 !ruby/object:RPG::MoveCommand
             code: 42
             parameters:
             - 255
-          - &21 !ruby/object:RPG::MoveCommand
-            code: 1
-            parameters: []
           - &22 !ruby/object:RPG::MoveCommand
             code: 1
             parameters: []
@@ -2156,9 +2178,12 @@ events:
             code: 1
             parameters: []
           - &24 !ruby/object:RPG::MoveCommand
-            code: 38
+            code: 1
             parameters: []
           - &25 !ruby/object:RPG::MoveCommand
+            code: 38
+            parameters: []
+          - &26 !ruby/object:RPG::MoveCommand
             code: 29
             parameters:
             - 3
@@ -2167,11 +2192,6 @@ events:
             parameters: []
         indent: 0
         code: 209
-      - !ruby/object:RPG::EventCommand
-        parameters:
-        - *18
-        indent: 0
-        code: 509
       - !ruby/object:RPG::EventCommand
         parameters:
         - *19
@@ -2209,6 +2229,11 @@ events:
         code: 509
       - !ruby/object:RPG::EventCommand
         parameters:
+        - *26
+        indent: 0
+        code: 509
+      - !ruby/object:RPG::EventCommand
+        parameters:
         - 30
         indent: 0
         code: 106
@@ -2232,27 +2257,27 @@ events:
           repeat: false
           skippable: false
           list:
-          - &26 !ruby/object:RPG::MoveCommand
+          - &27 !ruby/object:RPG::MoveCommand
             code: 37
             parameters: []
-          - &27 !ruby/object:RPG::MoveCommand
+          - &28 !ruby/object:RPG::MoveCommand
             code: 29
             parameters:
             - 2
-          - &28 !ruby/object:RPG::MoveCommand
+          - &29 !ruby/object:RPG::MoveCommand
             code: 42
             parameters:
             - 255
-          - &29 !ruby/object:RPG::MoveCommand
-            code: 1
-            parameters: []
           - &30 !ruby/object:RPG::MoveCommand
             code: 1
             parameters: []
           - &31 !ruby/object:RPG::MoveCommand
-            code: 38
+            code: 1
             parameters: []
           - &32 !ruby/object:RPG::MoveCommand
+            code: 38
+            parameters: []
+          - &33 !ruby/object:RPG::MoveCommand
             code: 29
             parameters:
             - 3
@@ -2261,11 +2286,6 @@ events:
             parameters: []
         indent: 0
         code: 209
-      - !ruby/object:RPG::EventCommand
-        parameters:
-        - *26
-        indent: 0
-        code: 509
       - !ruby/object:RPG::EventCommand
         parameters:
         - *27
@@ -2294,6 +2314,11 @@ events:
       - !ruby/object:RPG::EventCommand
         parameters:
         - *32
+        indent: 0
+        code: 509
+      - !ruby/object:RPG::EventCommand
+        parameters:
+        - *33
         indent: 0
         code: 509
       - !ruby/object:RPG::EventCommand
@@ -2367,3 +2392,49 @@ events:
     y: 56
     x: 24
     id: 4
+  37: !ruby/object:RPG::Event
+    pages:
+    - !ruby/object:RPG::Event::Page
+      move_type: 0
+      list:
+      - !ruby/object:RPG::EventCommand
+        parameters: []
+        indent: 0
+        code: 0
+      condition: !ruby/object:RPG::Event::Page::Condition
+        switch2_valid: false
+        self_switch_ch: A
+        switch1_id: 108
+        switch1_valid: true
+        variable_value: 0
+        self_switch_valid: false
+        variable_id: 1
+        variable_valid: false
+        switch2_id: 1
+      direction_fix: false
+      move_route: !ruby/object:RPG::MoveRoute
+        repeat: true
+        skippable: false
+        list:
+        - !ruby/object:RPG::MoveCommand
+          code: 0
+          parameters: []
+      trigger: 4
+      step_anime: false
+      move_frequency: 3
+      graphic: !ruby/object:RPG::Event::Page::Graphic
+        opacity: 150
+        character_name: "$arrow_keys"
+        pattern: 1
+        tile_id: 0
+        direction: 2
+        blend_type: 0
+        character_hue: 0
+      always_on_top: false
+      walk_anime: true
+      move_speed: 1
+      through: false
+    name: Left
+    y: 69
+    x: 23
+    id: 37

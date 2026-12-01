@@ -58,8 +58,8 @@
       "resources": {
         "icon": "",
         "iconShiny": "",
-        "front": "",
-        "frontShiny": "",
+        "front": "h_turtle_battle",
+        "frontShiny": "h_turtle_battle",
         "back": "",
         "backShiny": "",
         "footprint": "",
