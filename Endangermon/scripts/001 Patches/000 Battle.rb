@@ -33,6 +33,15 @@ module Battle
       @next_update = :item_choice
     end
 
+    def initialize(battle_info)
+      super
+      @safari_pokemon = logic.battler(1, @player_actions.size)
+      @pkmn_base_flee_rate = ((255 - @safari_pokemon.rareness + @safari_pokemon.base_spd) / 2).clamp(1, 255)
+      @catch_rate_modifier = 0
+      @flee_rate_modifier = 0
+      $status = 'default'
+    end
+
     # Safari version of the base item_choice: same flow, but the wild
     # Pokemon's turn (and flee check) follows instead of the AI phase
     def item_choice
