@@ -18,15 +18,15 @@ module BeachWildlife
   def distance(a,b); (a.x-b.x).abs + (a.y-b.y).abs; end
   def vendor(i)
     unless state[:vendor_met]
-      i.message(":[name=Fish Vendor]:You see those seagulls? Don't bother trying to pet them! They'll run away.")
-      i.message(":[name=Fish Vendor]:Unless you have fish to feed... Oh wait, here's some leftovers!")
+      i.message(":[name=Fish Vendor;face=60,dp_34-2x]:You see those seagulls? Don't bother trying to pet them! They'll run away.")
+      i.message(":[name=Fish Vendor;face=60,dp_34-2x]:Unless you have fish to feed... Oh wait, here's some leftovers!")
       state[:fish] += 3
       state[:vendor_met] = true
-      i.message('You received 3 portions of leftover fish. Press F on open sand to drop one, then step back.')
+      i.message('You received 3 portions of leftover fish. Press the left bumper on open sand to drop one, then step back.')
       return
     end
-    i.message(":[name=Fish Vendor]:Need more fish for the gulls? You have #{state[:fish]} portions.")
-    choice = i.message('What would you like?', 3, 'Buy one portion (20)', 'How to feed gulls', 'Leave')
+    i.message(":[name=Fish Vendor;face=60,dp_34-2x]:Need more fish for the gulls? You have #{state[:fish]} portions.")
+    choice = i.message(':[name=Fish Vendor;face=60,dp_34-2x]:What would you like?', 3, 'Buy one portion (20)', 'How to feed gulls', 'Leave')
     if choice == 0
       if PFM.game_state.money < 20
         i.message("You need 20 to buy a portion of fish.")
@@ -38,9 +38,8 @@ module BeachWildlife
         i.message("You bought a fish portion. Carrying: #{state[:fish]}.")
       end
     elsif choice == 1
-      i.message('On this beach, press F to drop one fish in front of you.')
+      i.message('On this beach, press the left bumper to drop one fish in front of you.')
       i.message('Step back and let a gull approach. Chasing scares them!')
-      i.message('This is a game activity. Observe real wild birds from a distance.')
     end
   end
   def drop_fish(i)
@@ -172,10 +171,12 @@ module BeachGullUpdate
 end
 Game_Event.prepend(BeachGullUpdate)
 module BeachFeedingKey
+  $called = false
   def update_scene_calling
-    if BeachWildlife.active? && $game_map.instance_variable_get(:@beach_phone_pending) && !BeachWildlife.busy?
+    if BeachWildlife.active? && $game_map.instance_variable_get(:@beach_phone_pending) && !BeachWildlife.busy? && $called == false
       $game_map.instance_variable_set(:@beach_phone_pending,false)
       $game_map.events[44].start
+      $called = true
       return
     end
     if BeachWildlife.active? && !BeachWildlife.busy? && !$game_player.moving? && Input.trigger?(:L)

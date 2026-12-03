@@ -1,21 +1,35 @@
 ================================Erreur de script================================
 Message :
-undefined method `db_symbol' for nil:NilClass
+undefined local variable or method `command_115' for BeachWildlife:Module
 
-Type : NoMethodError
-Script : 001 Patches/000 Battle.rb (user)
-Ligne : 96
-Date : 29/11/2026 20:29:27
+Type : NameError
+Script : 001 Patches/005 BeachWildlife.rb (user)
+Ligne : 26
+Date : 02/12/2026 22:27:37
 Game Version : 1
 Logiciel : PSDK 26.62
+Script used by eval command : 
+BeachWildlife.vendor(self)
+
+
 ===================================Backtraces===================================
-[17] : 001 Patches/000 Battle.rb (user) | ligne 96 observe
-[16] : 001 Patches/000 Battle.rb (user) | ligne 91 try_safari_catch
-[15] : 5_Battle_01_Scene.rb (PSDK) | ligne 710 player_action_choice_internal
-[14] : 001 Patches/000 Battle.rb (user) | ligne 31 player_action_choice_internal
-[13] : 5_Battle_01_Scene.rb (PSDK) | ligne 701 player_action_choice
-[12] : 5_Battle_01_Scene.rb (PSDK) | ligne 78 next_update_process
-[11] : 5_Battle_01_Scene.rb (PSDK) | ligne 70 update
+[27] : 001 Patches/005 BeachWildlife.rb (user) | ligne 26 vendor
+[26] : (eval) (RMXP) | ligne 2 eval_X6
+[25] : 1_RMXP_Scripts.rb (PSDK) | ligne 2145 eval_script
+[24] : 1_RMXP_Scripts.rb (PSDK) | ligne 2137 command_355
+[23] : 1_RMXP_Scripts.rb (PSDK) | ligne 1121 execute_command
+[22] : 1_RMXP_Scripts.rb (PSDK) | ligne 996 update
+[21] : 1_RMXP_Scripts.rb (PSDK) | ligne 976 loop
+[20] : 1_RMXP_Scripts.rb (PSDK) | ligne 976 update
+[19] : 4_Systems_003_Map_Engine.rb (PSDK) | ligne 9285 update_map_logic
+[18] : 4_Systems_003_Map_Engine.rb (PSDK) | ligne 2933 update_map_logic
+[17] : 4_Systems_003_Map_Engine.rb (PSDK) | ligne 9293 auto_transfert_update
+[16] : 4_Systems_003_Map_Engine.rb (PSDK) | ligne 9292 loop
+[15] : 4_Systems_003_Map_Engine.rb (PSDK) | ligne 9292 auto_transfert_update
+[14] : 4_Systems_003_Map_Engine.rb (PSDK) | ligne 9145 update
+[13] : 0_Dependencies.rb (PSDK) | ligne 1435 times
+[12] : 0_Dependencies.rb (PSDK) | ligne 1435 run
+[11] : 4_Systems_003_Map_Engine.rb (PSDK) | ligne 9145 update
 [10] : 4_Systems_000_General_2_GamePlay__Base.rb (PSDK) | ligne 236 main_process
 [9] : 4_Systems_000_General_2_GamePlay__Base.rb (PSDK) | ligne 144 main
 [8] : tools/GameLoader/Z_main.rb (PSDK) | ligne 16 <top (required)>
