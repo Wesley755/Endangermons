@@ -1,9 +1,7 @@
 {
-  "eventId": 51,
-  "klass": "EventItem",
   "id": 120,
   "dbSymbol": "raft",
-  "icon": "035",
+  "icon": "1151",
   "price": 0,
   "socket": 1,
   "position": 0,
@@ -12,6 +10,8 @@
   "isLimited": false,
   "isHoldable": false,
   "isAllowingMega": false,
+  "flingPower": 30,
   "isBerry": false,
-  "flingPower": 30
+  "klass": "EventItem",
+  "eventId": 51
 }
